@@ -174,6 +174,7 @@ const G=[
  {id:'hh',name:'HELLHOUND',lines:'HELL<br>HOUND',kind:'SIDE-SCROLLER',pitch:'Three heads. One way out. A 16-bit run through The Inferno.',url:'https://hellhound.badcompany.fyi',bg:'img/hh-bg.webp',logo:'img/hh-logo.webp',vid:'vid/hh-trailer.mp4',poster:'vid/hh-trailer.jpg'},
  {id:'gh',name:'GROUP HUG',lines:'GROUP<br>HUG',kind:'HUGGING, MOSTLY',pitch:'One hug becomes a hundred. Meet a Legend every 100 hugs.',url:'https://grouphug.badcompany.fyi',bg:'img/gh-bg.webp?v=2',logo:'img/gh-logo.webp?v=1',vid:'vid/gh-trailer.mp4',poster:'vid/gh-trailer.jpg'},
  {id:'bf',name:'BUTTER FLYS',lines:'BUTTER<br>FLYS',kind:'ENDLESS CLIMBER',pitch:'Born to fly. Destined to melt. Climb an endless popcorn machine before you turn into a puddle.',url:'https://butterflys.badcompany.fyi',bg:'img/bf-bg.webp?v=1',logo:'img/bf-logo.webp?v=1',vid:'vid/bf-trailer.mp4',poster:'vid/bf-trailer.jpg'},
+ {id:'ctf',name:'TREE FINDER',lines:'TREE<br>FINDER',kind:'CHRISTMAS TREE MAP',pitch:'Where to buy a real Christmas tree in London, New York and five more cities. Snow optional.',url:'https://findmychristmastree.com',bg:'img/ctf-bg.webp?v=2',logo:'img/ctf-logo.webp?v=1',vid:'vid/ctf-trailer.mp4?v=1',poster:'vid/ctf-trailer.jpg',cta:'OPEN MAP',cue:'CLICK TO OPEN',noCardLogo:true},
  {id:'soon',name:'COMING SOON',lines:'COMING<br>SOON',kind:'IN THE LAB',pitch:'Something new is cooking in the lab.',soon:true}
 ];
 const $=id=>document.getElementById(id);
@@ -181,6 +182,7 @@ const pad=n=>String(n).padStart(2,'0');
 const CR={hdr:[['Dev','Sam'],['Platforms','Claude (Build) &amp; ChatGPT (Artwork)'],['Inspired by','A work trip to NYC and a fascination with street hot dog stands.']],
  hh:[['Dev','Sam'],['Platforms','Claude (Build) &amp; ChatGPT (Artwork)'],['Original Artwork','<a href="https://morning.fyi" target="_blank" rel="noopener">MØRNING.FYI</a>'],['Inspired by','An experiment in AI at my company MØRNING in 2023, where we created a 3-headed-dog mascot called Ø that was our oracle.']],
  gh:[['Dev','Sam'],['Platforms','Claude (Build) &amp; ChatGPT (Artwork)'],['Inspired by','A conversation I had in the car with my partner about the world being on fire.']],
+ ctf:[['Dev','Sam'],['Platforms','Claude (Build &amp; research)'],['Data','Sellers\' own sites, local guides and pins from the people using it'],['Inspired by','It being the 1st of December, and a mate telling me his bodega sells Christmas trees.']],
  bf:[['Dev','Sam'],['Platforms','Claude (Build) &amp; ChatGPT (Artwork)'],['Inspired by','A trip to the AMC Marlton cinema with my partner, and being shocked at the amount of butter poured on popcorn in the US.']]};
 const dl=g=>'<dl>'+CR[g.id].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
 const IB=(i)=>`<button class="ib" type="button" data-cr="${i}" aria-label="Credits">i</button>`;
@@ -191,13 +193,13 @@ const desk=()=>matchMedia('(min-width:900px) and (hover:hover)').matches;
 $('list').innerHTML=G.map((g,i)=>`<div class="row${g.soon?' ghost':''}" tabindex="0" role="button" data-i="${i}" aria-label="${g.name}">
  <div class="line"><span class="n">${pad(i+1)}</span><span class="name">${g.name}</span><span class="meta">${g.kind}</span>${g.soon?'':IB(i)}</div>
  <div class="open"><div>${g.soon?'<p style="margin:10px 0 14px;font-weight:500;opacity:.7">'+g.pitch+'</p>':`<div class="clipm"><img src="${g.bg}" alt="">${g.vid?`<video muted playsinline loop preload="none" data-src="${g.vid}"></video>`:''}</div>
-  <div class="obtns"><a class="pill solid" href="${g.url}" target="_blank" rel="noopener">PLAY NOW</a>${IB(i)}</div>`}</div></div>
+  <div class="obtns"><a class="pill solid" href="${g.url}" target="_blank" rel="noopener">${g.cta||'PLAY NOW'}</a>${IB(i)}</div>`}</div></div>
 </div>`).join('');
 const rows=[...document.querySelectorAll('#B .row')];let bi=-1;
 function setB(i){bi=i;rows.forEach((r,k)=>r.classList.toggle('on',k===i));$('list').classList.toggle('hovering',i>=0);
  if(desk()){const g=G[i];const c=$('card'),v=$('cardV');
   if(i<0||g.soon){c.classList.remove('on');v.pause();return}
-  $('cardBg').src=g.bg;const lg=g.cardLogo||g.logo;$('cardLg').style.display=lg?'':'none';if(lg)$('cardLg').src=lg;
+  $('cardBg').src=g.bg;$('card').querySelector('.cue span').textContent=g.cue||'CLICK TO PLAY';const lg=g.noCardLogo?null:(g.cardLogo||g.logo);$('cardLg').style.display=lg?'':'none';if(lg)$('cardLg').src=lg;
   const gv=g.deskVid||g.vid;
   if(!gv){v.pause();v.removeAttribute('src');v.dataset.cur='';v.classList.remove('ready');c.classList.add('on');return}
   if(v.dataset.cur!==gv){v.classList.remove('ready');v.dataset.cur=gv;v.src=gv;v.oncanplay=()=>setTimeout(()=>v.classList.add('ready'),500)}play(v);c.classList.add('on')}
@@ -219,7 +221,7 @@ $('bhint').textContent=desk()?'HOVER A NAME TO PEEK · CLICK TO PLAY':'TAP A NAM
 /* ---------- B · tiles view ---------- */
 const SOON=G.find(g=>g.soon);
 $('btiles').innerHTML=G.concat([SOON,SOON]).map((g,i)=>g.soon?`<div class="tile soon">COMING<br>SOON</div>`:`<div class="tile" data-i="${i}"><img class="bg" src="${g.bg}" alt="${g.name}">${g.logo?`<img class="lg" src="${g.logo}" alt="">`:''}${g.vid?`<video muted playsinline preload="none" data-src="${desk()&&g.deskVid?g.deskVid:g.vid}"></video>`:''}
- <button class="tx" type="button" aria-label="Close trailer">✕</button>${IB(i)}<div class="back" aria-hidden="true"><button class="bx" type="button" aria-label="Close credits">✕</button><h3>${g.name}</h3>${dl(g)}</div><div class="tb"><a class="pill solid" href="${g.url}" target="_blank" rel="noopener">PLAY NOW</a>${g.vid?'<button class="pill trl" type="button">TRAILER</button>':''}</div></div>`).join('');
+ <button class="tx" type="button" aria-label="Close trailer">✕</button>${IB(i)}<div class="back" aria-hidden="true"><button class="bx" type="button" aria-label="Close credits">✕</button><h3>${g.name}</h3>${dl(g)}</div><div class="tb"><a class="pill solid" href="${g.url}" target="_blank" rel="noopener">${g.cta||'PLAY NOW'}</a>${g.vid?'<button class="pill trl" type="button">TRAILER</button>':''}</div></div>`).join('');
 const tiles=[...document.querySelectorAll('#B .tile')];
 function sizeTiles(){const box=$('btiles');const h=box.clientHeight;if(!h)return;const w=Math.min(innerWidth*.8,h*345/465,430);tiles.forEach(t=>{t.style.width=w+'px'})}
 tiles.forEach(t=>{if(!t.querySelector('.ib'))return;const v=t.querySelector('video');const stop=()=>{t.classList.remove('playing');v&&v.pause()};
