@@ -38,6 +38,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 #B .tag{display:none;font-size:14px;opacity:.55}
 #B .list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:8px}
 #B .list::-webkit-scrollbar{display:none}
+/* scroll cue: fade + MORE chip when there's more list below */
+#B .lwrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+#B .lwrap::before,#B .lwrap::after{content:"";position:absolute;left:0;right:0;height:64px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:2}
+#B .lwrap::after{bottom:0;background:linear-gradient(transparent,#000 85%)}
+#B .lwrap::before{top:0;height:36px;background:linear-gradient(#000,transparent)}
+#B .lwrap.down::after,#B .lwrap.up::before{opacity:1}
+#B .more{position:absolute;left:50%;bottom:6px;z-index:3;transform:translateX(-50%);display:flex;gap:8px;align-items:center;border:1.5px solid #fff;border-radius:0;background:#000;min-height:34px;padding:0 14px;font-size:12px;font-weight:800;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .25s}
+#B .more i{font-style:normal;display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+#B .lwrap.down .more{opacity:1;pointer-events:auto}
+#B.tv .lwrap{display:none}
 #B .row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1.5px solid rgba(255,255,255,.2);padding:8px 0 4px;transition:opacity .25s;cursor:pointer}
 #B .row:last-child{border-bottom:1.5px solid rgba(255,255,255,.2)}
 #B .line{display:flex;align-items:baseline;gap:12px}
@@ -152,7 +163,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="frame">
     <div class="head"><span class="word">BAD COMPANY</span><span class="tag">SHIT POSTING: IN THE PURSUIT OF EXPERIMENTATION &amp; LEARNING</span>
       <div class="vt" role="group" aria-label="View"><button type="button" data-v="list" class="on" aria-pressed="true">LIST</button><button type="button" data-v="tiles" aria-pressed="false">TILES</button></div></div>
-    <div class="list" id="list"></div>
+    <div class="lwrap" id="lwrap"><div class="list" id="list"></div><button class="more" id="more" type="button" aria-label="Scroll down for more">MORE <i aria-hidden="true">↓</i></button></div>
     <div class="tiles" id="btiles"></div>
     <span class="bhint" id="bhint">TAP A NAME TO OPEN IT</span>
     <div class="abslot"><div class="abox" id="abox">
@@ -220,6 +231,9 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
   const vx=tx-cx;cx+=vx*.14;cy+=(ty-cy)*.14;tilt+=((vx*.05+4)-tilt)*.1;tilt=Math.max(-14,Math.min(18,tilt));
   c.style.transform=`translate(${cx}px,${cy}px) rotate(${tilt}deg)`}requestAnimationFrame(follow)})();
 $('bhint').textContent=desk()?'HOVER A NAME TO PEEK · CLICK TO PLAY':'TAP A NAME TO OPEN IT';
+function cue(){const l=$('list'),w=$('lwrap');w.classList.toggle('down',l.scrollTop+l.clientHeight<l.scrollHeight-6);w.classList.toggle('up',l.scrollTop>6)}
+$('list').addEventListener('scroll',cue,{passive:true});addEventListener('resize',cue);setInterval(cue,600);
+$('more').onclick=()=>$('list').scrollBy({top:$('list').clientHeight*.6,behavior:'smooth'});
 
 /* ---------- B · tiles view ---------- */
 const SOON=G.find(g=>g.soon);
