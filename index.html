@@ -90,6 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #B .tile{position:relative;flex:none;aspect-ratio:345/465;border-radius:24px;overflow:hidden;scroll-snap-align:center;background:#111}
 #B .tile img.bg,#B .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #B .tile img.lg{position:absolute;left:8%;width:84%;top:6%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+#B img.lg[src*="dt-logo"]{filter:none;left:20%;width:60%;top:6.5%}
 #B .tile video{opacity:0;pointer-events:none;transition:opacity .3s;background:#000;z-index:3}
 #B .tile.playing video{opacity:1;pointer-events:auto}
 #B .tile .tb{position:absolute;left:0;right:0;bottom:7%;display:flex;justify-content:center;gap:8px;z-index:4}
@@ -172,6 +173,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 const G=[
  {id:'hdr',name:'HOT DOG RUN',lines:'HOT DOG<br>RUN',kind:'ENDLESS RUNNER',pitch:'An endless run through New York at night, in a hot dog cart.',url:'https://hotdogrun.badcompany.fyi',bg:'img/hdr-bg.webp',logo:'img/hdr-logo.webp',vid:'vid/hdr-desk.mp4?v=1',poster:'vid/hdr-gameplay.jpg'},
  {id:'hh',name:'HELLHOUND',lines:'HELL<br>HOUND',kind:'SIDE-SCROLLER',pitch:'Three heads. One way out. A 16-bit run through The Inferno.',url:'https://hellhound.badcompany.fyi',bg:'img/hh-bg.webp',logo:'img/hh-logo.webp',vid:'vid/hh-trailer.mp4',poster:'vid/hh-trailer.jpg'},
+ {id:'dt',name:'DIGITAL TWIN',lines:'DIGITAL<br>TWIN',kind:'3D AVATAR',pitch:'A 3D version of me that lives online. Tap him to emote, make him dance, or ask him something.',url:'https://sjackson.fyi',bg:'img/dt-bg.webp?v=1',logo:'img/dt-logo.webp?v=1',vid:'vid/dt-trailer.mp4?v=1',poster:'vid/dt-trailer.jpg',cta:'OPEN SITE',cue:'CLICK TO OPEN'},
  {id:'gh',name:'GROUP HUG',lines:'GROUP<br>HUG',kind:'HUGGING, MOSTLY',pitch:'One hug becomes a hundred. Meet a Legend every 100 hugs.',url:'https://grouphug.badcompany.fyi',bg:'img/gh-bg.webp?v=2',logo:'img/gh-logo.webp?v=1',vid:'vid/gh-trailer.mp4',poster:'vid/gh-trailer.jpg'},
  {id:'bf',name:'BUTTER FLYS',lines:'BUTTER<br>FLYS',kind:'ENDLESS CLIMBER',pitch:'Born to fly. Destined to melt. Climb an endless popcorn machine before you turn into a puddle.',url:'https://butterflys.badcompany.fyi',bg:'img/bf-bg.webp?v=1',logo:'img/bf-logo.webp?v=1',vid:'vid/bf-trailer.mp4',poster:'vid/bf-trailer.jpg'},
  {id:'ctf',name:'TREE FINDER',lines:'TREE<br>FINDER',kind:'CHRISTMAS TREE MAP',pitch:'Where to buy a real Christmas tree in London, New York and five more cities. Snow optional.',url:'https://findmychristmastree.com',bg:'img/ctf-bg.webp?v=2',logo:'img/ctf-logo.webp?v=1',vid:'vid/ctf-trailer.mp4?v=1',poster:'vid/ctf-trailer.jpg',cta:'OPEN MAP',cue:'CLICK TO OPEN',noCardLogo:true},
@@ -183,6 +185,7 @@ const CR={hdr:[['Dev','Sam'],['Platforms','Claude (Build) &amp; ChatGPT (Artwork
  hh:[['Dev','Sam'],['Platforms','Claude (Build) &amp; ChatGPT (Artwork)'],['Original Artwork','<a href="https://morning.fyi" target="_blank" rel="noopener">MØRNING.FYI</a>'],['Inspired by','An experiment in AI at my company MØRNING in 2023, where we created a 3-headed-dog mascot called Ø that was our oracle.']],
  gh:[['Dev','Sam'],['Platforms','Claude (Build) &amp; ChatGPT (Artwork)'],['Inspired by','A conversation I had in the car with my partner about the world being on fire.']],
  ctf:[['Dev','Sam'],['Platforms','Claude (Build &amp; research)'],['Data','Sellers\' own sites, local guides and pins from the people using it'],['Inspired by','It being the 1st of December, and a mate telling me his bodega sells Christmas trees.']],
+ dt:[['Dev','Sam'],['Platforms','Claude (Build) &amp; Blender (Character)']],
  bf:[['Dev','Sam'],['Platforms','Claude (Build) &amp; ChatGPT (Artwork)'],['Inspired by','A trip to the AMC Marlton cinema with my partner, and being shocked at the amount of butter poured on popcorn in the US.']]};
 const dl=g=>'<dl>'+CR[g.id].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
 const IB=(i)=>`<button class="ib" type="button" data-cr="${i}" aria-label="Credits">i</button>`;
